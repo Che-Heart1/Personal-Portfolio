@@ -1,0 +1,606 @@
+/* --- FOUNDATION --- */
+:root {
+    --bg-dark: #111111;
+    --text-main: #ffffff;
+    --text-muted: #888888;
+    --border-color: #333333;
+    --sidebar-width: 250px;
+
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- SIDEBAR NAVIGATION --- */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+    border-right: 1px solid var(--border-color);
+    padding: 3rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: var(--bg-dark);
+    z-index: 100;
+}
+
+.brand {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: color 0.3s ease;
+}
+
+.nav-links svg {
+    width: 20px;
+    height: 20px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--text-main);
+}
+
+.social-links {
+    display: flex;
+    flex-direction: row;
+    /* Socials side-by-side at bottom */
+    gap: 1.5rem;
+}
+
+.social-links a {
+    color: var(--text-muted);
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: var(--text-main);
+}
+
+.social-links svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* --- MAIN CONTENT LAYOUT --- */
+.content {
+    margin-left: var(--sidebar-width);
+    width: calc(100% - var(--sidebar-width));
+}
+
+.projects-container {
+    padding-top: 5rem;
+}
+
+.section-header {
+    padding: 0 4rem;
+    margin-bottom: 2rem;
+}
+
+.section-header h2 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-main);
+    margin-bottom: 1rem;
+}
+
+.header-line {
+    border: none;
+    border-top: 1px solid var(--border-color);
+}
+
+/* --- THE STICKY PROJECT ROW --- */
+.project-row {
+    display: flex;
+    align-items: stretch;
+    /* Ensures the right column is as tall as the left */
+    min-height: 150vh;
+    /* The deep track for the sticky scroll */
+    padding-bottom: 10vh;
+    /* Space between projects */
+}
+
+.project-visual {
+    flex: 1.5;
+    padding: 10vh 4rem;
+}
+
+.image-placeholder {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background-color: #1a1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    position: sticky;
+    top: 20vh;
+    /* Locks the image nicely in the viewport */
+}
+
+.project-info {
+    flex: 1;
+    position: relative;
+}
+
+.sticky-content {
+    position: sticky;
+    top: 40vh;
+    /* Locks the text exactly here while scrolling */
+    padding-right: 4rem;
+}
+
+/* --- PROJECT TYPOGRAPHY --- */
+.project-index {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    letter-spacing: 0.2em;
+    display: block;
+    margin-bottom: 2rem;
+}
+
+.sticky-content h3 {
+    font-size: 2.5rem;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+.tech-stack {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+}
+
+.description {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 400px;
+}
+
+/* --- TERMINAL FRAME --- */
+.terminal-frame {
+    width: 100%;
+    background-color: #1e1e1e;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    overflow: hidden;
+    position: sticky;
+    top: 20vh;
+}
+
+.mac-dots {
+    height: 30px;
+    background-color: #111;
+    display: flex;
+    align-items: center;
+    padding-left: 15px;
+    gap: 8px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.mac-dots::before,
+.mac-dots::after,
+.terminal-frame::before {
+    content: '';
+    display: block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.mac-dots::before {
+    background-color: #ff5f56;
+}
+
+.mac-dots::after {
+    background-color: #ffbd2e;
+}
+
+.terminal-frame::before {
+    background-color: #27c93f;
+    position: absolute;
+    margin-top: 9px;
+    margin-left: 55px;
+}
+
+.terminal-frame .image-placeholder {
+    position: static;
+    /* Resets sticky for the inner element of the terminal */
+}
+
+/* =========================================
+   HOME PAGE SPECIFIC STYLES
+   ========================================= */
+
+/* --- HERO & ABOUT GRID --- */
+.home-hero {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    padding: 0 4rem;
+    margin-top: 4rem;
+    padding-bottom: 6rem;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    /* Split perfectly down the middle */
+    gap: 6rem;
+    width: 100%;
+}
+
+.hero-name {
+    font-size: 5.5rem;
+    /* Massive scale */
+    font-weight: 200;
+    /* Ultra-thin premium look */
+    line-height: 1.1;
+    letter-spacing: 0.05em;
+    color: var(--text-main);
+    margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 6rem;
+}
+
+.hero-contact p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
+}
+
+.hero-contact a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+.hero-contact a:hover {
+    color: var(--text-main);
+}
+
+.about-header {
+    padding: 0;
+    /* Overrides the global padding for this specific grid */
+    margin-bottom: 2rem;
+}
+
+.about-header h2 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-main);
+    margin-bottom: 1rem;
+    font-weight: 400;
+}
+
+.about-text p {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    line-height: 1.8;
+}
+
+/* --- SECTIONS --- */
+.home-section {
+    padding-bottom: 8rem;
+}
+
+/* --- MOTIVATION GRID --- */
+.motivation-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    /* Left text is narrower than right image */
+    gap: 4rem;
+    padding: 0 4rem;
+}
+
+.motivation-text p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+}
+
+.motivation-text p:first-child {
+    font-size: 1.4rem;
+    color: var(--text-main);
+}
+
+.image-placeholder.landscape {
+    aspect-ratio: 21/9;
+    /* Ultra-wide cinematic look */
+}
+
+/* --- SKILLS GRID & PILLS --- */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* 3 equal columns */
+    gap: 3rem;
+    padding: 0 4rem;
+}
+
+.skill-group h3 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-main);
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+}
+
+.pill-container {
+    display: flex;
+    flex-wrap: wrap;
+    /* Allows pills to wrap to the next line naturally */
+    gap: 0.8rem;
+}
+
+.skill-pill {
+    border: 1px solid var(--border-color);
+    padding: 0.6rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.skill-pill:hover {
+    border-color: var(--text-main);
+    color: var(--text-main);
+}
+
+/* --- FOOTER NAVIGATION --- */
+.home-footer {
+    padding: 4rem;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    /* Pushes links to the right */
+    gap: 1rem;
+    margin-bottom: 4rem;
+}
+
+.giant-link {
+    font-size: 2.5rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: 300;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.giant-link:hover {
+    color: var(--text-main);
+    transform: translateX(-10px);
+    /* Slides slightly left on hover */
+}
+
+/* =========================================
+   CONTACT PAGE SPECIFIC STYLES
+   ========================================= */
+
+.contact-section {
+    padding: 6rem 4rem;
+    max-width: 900px;
+    margin: 0 auto;
+    /* Centers the whole block in the main content area */
+}
+
+/* --- CONTACT HERO --- */
+.contact-hero {
+    text-align: center;
+    margin-bottom: 5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid rgba(74, 222, 128, 0.3);
+    /* Subtle green border */
+    border-radius: 50px;
+    font-size: 0.85rem;
+    color: #4ade80;
+    /* Soft green text */
+    margin-bottom: 2rem;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    background-color: #4ade80;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(74, 222, 128, 0.6);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+.contact-hero h1 {
+    font-size: 3.5rem;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    color: var(--text-main);
+}
+
+.contact-hero p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    line-height: 1.6;
+}
+
+/* --- CONTACT FORM --- */
+.form-container {
+    background-color: transparent;
+}
+
+.form-header {
+    margin-bottom: 2rem;
+}
+
+.form-header h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.2rem;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.form-header p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.custom-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.input-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.input-wrapper label {
+    font-size: 0.9rem;
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+.input-wrapper input,
+.input-wrapper textarea {
+    width: 100%;
+    padding: 1rem;
+    background-color: #141414;
+    /* Very dark grey, slightly off background */
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-wrapper input::placeholder,
+.input-wrapper textarea::placeholder {
+    color: #555555;
+}
+
+.input-wrapper input:focus,
+.input-wrapper textarea:focus {
+    outline: none;
+    border-color: var(--text-main);
+    background-color: #1a1a1a;
+}
+
+.submit-btn {
+    align-self: center;
+    /* Centers button in the flex container */
+    margin-top: 1rem;
+    padding: 1rem 3rem;
+    background-color: var(--text-main);
+    color: var(--bg-dark);
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.submit-btn:hover {
+    background-color: #e0e0e0;
+    transform: translateY(-2px);
+}
+
+/* --- SMOOTH SCROLL OPTIMIZATION --- */
+html.lenis {
+    height: auto;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+    pointer-events: none;
+}
